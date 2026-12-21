@@ -96,4 +96,44 @@ body {
   outline: 2px solid var(--vert-nuit);
   outline-offset: 3px;
 }
+/* === Footer === */
+.footer {
+  display: flex;
+  flex-direction: column;      /* mobile : colonnes empilées */
+  gap: 32px;
+  padding: 40px 16px;
+  background: var(--vert-nuit);
+  color: var(--beige);         /* contraste 13:1 */
+}
+.footer__marque {
+  font-family: var(--police-titre);
+  font-size: 1.375rem;
+  margin: 0 0 8px;
+}
+.footer__titre {
+  font-family: var(--police-repere);
+  font-size: 1rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin: 0 0 12px;
+}
+.horaires { margin: 0; }
+.horaires div {
+  display: flex;
+  justify-content: space-between;   /* jour à gauche, horaire à droite */
+  max-width: 220px;
+}
+.horaires dd { margin: 0; }
+.footer__liens { list-style: none; margin: 0; padding: 0; }
+.footer a { color: var(--beige); }   /* soulignés : on voit que ce sont des liens */
+.footer a:focus-visible { outline: 2px solid var(--beige); outline-offset: 3px; }
+
+@media (min-width: 900px) {
+  .footer {
+    flex-direction: row;       /* ordinateur : 3 colonnes */
+    gap: 80px;
+    padding: 64px 120px;
+  }
+}
 
