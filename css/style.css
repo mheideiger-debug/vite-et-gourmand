@@ -136,4 +136,35 @@ body {
     padding: 64px 120px;
   }
 }
-
+/* === Accueil : enseigne === */
+.enseigne {
+  min-height: calc(100vh - 80px);   /* tout l'écran, moins la hauteur du header */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;          /* centré verticalement */
+  align-items: center;              /* centré horizontalement */
+  gap: 24px;
+  padding: 0 16px;
+  text-align: center;
+}
+.enseigne__titre {
+  font-family: var(--police-titre);
+  font-weight: 400;
+  font-size: clamp(4rem, 10vw, 9.375rem);   /* 64 px sur mobile → 150 px sur grand écran */
+  line-height: 1.05;
+  margin: 0;
+}
+.enseigne__sous-titre {
+  font-family: var(--police-repere);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--brique);
+  margin: 0;
+}
+.enseigne__fleche {
+  color: var(--brique);
+  padding: 12px;                    /* zone cliquable de 48 px */
+}
+.enseigne__fleche:focus-visible { outline: 2px solid var(--vert-nuit); outline-offset: 3px; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
