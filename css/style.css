@@ -1,0 +1,99 @@
+/* === Charte Graphique Vite & Gourmand  === */
+:root {
+  /* Couleurs */
+  --vert-nuit: #022211;        /* texte, titres, navigation */
+  --vert-secondaire: #3F4D2E;  /* badges */
+  --brique: #A1341D;           /* boutons, liens, titres de section */
+  --brique-fonce: #7E2614;     /* survol des boutons */
+  --beige: #E8E1D2;            /* fond du site */
+  --beige-clair: #F3EEE4;      /* cartes, formulaires */
+
+  /* Polices */
+  --police-titre: "Bodoni Moda", serif;
+  --police-repere: "Courier Prime", monospace;
+  --police-texte: "Barlow", sans-serif;
+}
+
+
+*, *::before, *::after { box-sizing: border-box; } /* les largeurs incluent padding et bordure */
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: 1rem;            /* 16 px = 1rem */
+  line-height: 1.6;           
+  background: var(--beige);
+  color: var(--vert-nuit);
+}
+
+/* === Header : mobile d'abord === */
+.header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;                       /* marges mobile */
+}
+
+.logo {
+  font-family: var(--police-titre);
+  font-size: 1.625rem;
+  color: var(--vert-nuit);
+  text-decoration: none;
+}
+.logo, .nav__liens a { white-space: nowrap; }   /* jamais coupés en deux lignes */
+
+.burger {
+  display: flex; flex-direction: column; gap: 5px;
+  background: none; border: none; padding: 12px; cursor: pointer;
+}
+.burger span { width: 24px; height: 2px; background: var(--vert-nuit); }
+
+.nav__liens {                           /* menu caché sur mobile */
+  display: none;
+  position: absolute; top: 100%; left: 0; right: 0;
+  flex-direction: column; gap: 20px;
+  padding: 24px 16px;
+  background: var(--beige);
+  list-style: none; margin: 0;
+}
+.nav__liens a {
+  font-family: var(--police-repere);
+  color: var(--vert-nuit);
+  text-decoration: none;
+}
+.nav__liens.est-ouvert { display: flex; }        /* affiché quand on clique */
+
+/* === À partir de 900 px : version desktop === */
+@media (min-width: 900px) {
+  .header { padding: 20px 120px; }
+  .burger { display: none; }
+  .nav__liens {
+    display: flex; position: static; flex-direction: row;
+    align-items: center; gap: 36px; padding: 0;
+  }
+}
+/* Page en cours : brique ET soulignée (pas seulement la couleur, pour le RGAA) */
+.nav__liens a[aria-current="page"] {
+  color: var(--brique);
+  text-decoration: underline;
+}
+
+/* === Boutons (composant de la charte) === */
+.bouton {
+  display: inline-block;
+  min-height: 48px;                 /* zone cliquable confortable */
+  padding: 14px 24px;
+  font-family: var(--police-repere);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1.5px solid var(--brique);
+  text-decoration: none;
+}
+.bouton--contour { color: var(--brique); background: transparent; }
+.bouton--contour:hover { text-decoration: underline; }
+/* Focus clavier bien visible */
+.bouton:focus-visible, .nav__liens a:focus-visible {
+  outline: 2px solid var(--vert-nuit);
+  outline-offset: 3px;
+}
+
