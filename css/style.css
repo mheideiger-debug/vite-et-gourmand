@@ -168,3 +168,99 @@ body {
 .enseigne__fleche:focus-visible { outline: 2px solid var(--vert-nuit); outline-offset: 3px; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* === Éléments réutilisables === */
+.surtitre {
+  font-family: var(--police-repere);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--brique);
+  margin: 0;
+}
+h2 {
+  font-family: var(--police-titre);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);   /* 28 px → 40 px (style H2) */
+  margin: 0;
+}
+
+/* === Accueil : la maison === */
+.maison {
+  display: flex;
+  flex-direction: column;          /* mobile : photo au-dessus */
+  align-items: center;
+  gap: 32px;
+  padding: 48px 16px;
+  background: var(--beige-clair);
+}
+.maison__photo {
+  width: 100%;
+  height: auto;
+  max-width: 600px;
+  object-fit: cover;               /* recadre sans déformer */
+}
+.maison__texte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 520px;
+  text-align: center;
+}
+.maison__atouts {
+  list-style: none; margin: 0; padding: 0;
+  font-family: var(--police-repere);
+  color: var(--vert-secondaire);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 900px) {
+  .maison {
+    flex-direction: row;           /* ordinateur : photo à gauche, texte à droite */
+    justify-content: center;
+    gap: 80px;
+    padding: 96px 120px;
+  }
+}
+/* === Bouton principal === */
+.bouton--plein { background: var(--brique); color: var(--beige); text-decoration: none; }
+.bouton--plein:hover { background: var(--brique-fonce); text-decoration: underline; }
+
+/* === Accueil : nos menus === */
+.menus-accueil {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 32px; padding: 48px 16px;
+}
+
+/* La mosaïque : 2 colonnes sur mobile, la 1re carte prend toute la largeur */
+.mosaique {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 16px;
+  width: 100%;
+  max-width: 1200px;
+}
+.mosaique .carte-menu:nth-child(3n + 1) { grid-column: span 2; }
+
+/* Carte menu */
+.carte-menu { position: relative; display: flex; flex-direction: column; gap: 6px; }
+.carte-menu img { width: 100%; height: 100%; min-height: 160px; object-fit: cover; }
+.carte-menu h3 {
+  font-family: var(--police-titre); font-weight: 400;
+  font-size: clamp(1.15rem, 2vw, 1.625rem); margin: 0;
+}
+.carte-menu h3 a { color: var(--vert-nuit); text-decoration: none; }
+.carte-menu h3 a::after { content: ""; position: absolute; inset: 0; }   /* toute la carte devient cliquable */
+.carte-menu:hover h3 a, .carte-menu h3 a:focus-visible { text-decoration: underline; }
+.carte-menu:focus-within { outline: 2px solid var(--vert-nuit); outline-offset: 4px; }
+.carte-menu__infos {
+  font-family: var(--police-repere); font-size: 0.875rem;
+  text-transform: uppercase; color: var(--vert-secondaire); margin: 0;
+}
+
+/* Ordinateur : grande tuile à gauche (2 rangées), deux petites à droite */
+@media (min-width: 900px) {
+  .menus-accueil { padding: 96px 120px; }
+  .mosaique { grid-template-columns: 2fr 1fr; gap: 24px; }
+  .mosaique .carte-menu:nth-child(3n + 1) { grid-column: auto; grid-row: span 2; }
+}
+
