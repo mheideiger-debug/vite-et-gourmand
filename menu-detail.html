@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite & Gourmand: traiteur à Bordeaux</title>
+    <title>Menu de Noël – Vite &amp; Gourmand</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,9 +20,12 @@
       <a href="index.html" class="logo">Vite &amp; Gourmand</a>
 
       <nav class="nav" aria-label="Navigation principale">
-        <ul class="nav__liens">
-          <li><a href="index.html" aria-current="page">Accueil</a></li>
-          <li><a href="menus.html">Nos menus</a></li>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+  <span></span><span></span><span></span>
+</button>
+        <ul class="nav__liens" id="menu-principal">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="menus.html" aria-current="true">Nos menus</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li>
             <a href="connexion.html" class="bouton bouton--contour"
@@ -32,6 +35,10 @@
         </ul>
       </nav>
     </header>
+    <main>
+      <!-- À venir : galerie, composition et panneau de commande -->
+      <h1>Menu de Noël</h1>
+    </main>
     <footer class="footer">
   <div class="footer__colonne">
     <p class="footer__marque">Vite &amp; Gourmand</p>

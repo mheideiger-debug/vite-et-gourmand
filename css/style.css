@@ -24,7 +24,7 @@ body {
   background: var(--beige);
   color: var(--vert-nuit);
 }
-
+img { display: block; max-width: 100%; height: auto; }
 /* === Header : mobile d'abord === */
 .header {
   position: relative;
@@ -73,7 +73,7 @@ body {
   }
 }
 /* Page en cours : brique ET soulignée (pas seulement la couleur, pour le RGAA) */
-.nav__liens a[aria-current="page"] {
+.nav__liens a[aria-current] {   /* "page" sur la page, "true" dans la rubrique */
   color: var(--brique);
   text-decoration: underline;
 }
@@ -138,7 +138,7 @@ body {
 }
 /* === Accueil : enseigne === */
 .enseigne {
-  min-height: calc(100vh - 80px);   /* tout l'écran, moins la hauteur du header */
+  min-height: calc(100svh - 80px);  /* tout l'écran, moins la hauteur du header */
   display: flex;
   flex-direction: column;
   justify-content: center;          /* centré verticalement */
@@ -182,6 +182,7 @@ h2 {
   font-size: clamp(1.75rem, 4vw, 2.5rem);   /* 28 px → 40 px (style H2) */
   margin: 0;
 }
+h2.surtitre { font-family: var(--police-repere); font-size: 1rem; }
 
 /* === Accueil : la maison === */
 .maison {
@@ -243,7 +244,11 @@ h2 {
 
 /* Carte menu */
 .carte-menu { position: relative; display: flex; flex-direction: column; gap: 6px; }
-.carte-menu img { width: 100%; height: 100%; min-height: 160px; object-fit: cover; }
+.carte-menu img {
+  width: 100%;
+  aspect-ratio: 4 / 3;          /* mobile : toutes les photos au même format */
+  object-fit: cover;
+}
 .carte-menu h3 {
   font-family: var(--police-titre); font-weight: 400;
   font-size: clamp(1.15rem, 2vw, 1.625rem); margin: 0;
@@ -260,7 +265,37 @@ h2 {
 /* Ordinateur : grande tuile à gauche (2 rangées), deux petites à droite */
 @media (min-width: 900px) {
   .menus-accueil { padding: 96px 120px; }
-  .mosaique { grid-template-columns: 2fr 1fr; gap: 24px; }
+  .mosaique {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);   /* vraiment 2/3 – 1/3 */
+    gap: 24px;
+  }
   .mosaique .carte-menu:nth-child(3n + 1) { grid-column: auto; grid-row: span 2; }
+  /* grande tuile : la photo remplit la hauteur disponible, le texte reste dessous */
+  .mosaique .carte-menu:nth-child(3n + 1) img { flex: 1; min-height: 0; aspect-ratio: auto; }
+  .mosaique .carte-menu:not(:nth-child(3n + 1)) img { aspect-ratio: 384 / 186; }
+}
+/* === Accueil : avis === */
+.avis {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 32px; padding: 48px 16px;
+  background: var(--beige-clair);
+}
+.avis__liste {
+  display: flex; flex-direction: column; gap: 32px;
+  width: 100%; max-width: 1200px;
+}
+.avis__carte { margin: 0; text-align: center; }
+.avis__note { color: var(--brique); letter-spacing: 0.15em; margin: 0 0 8px; }
+.avis__carte blockquote { margin: 0 0 8px; font-size: 1.0625rem; }
+.avis__carte blockquote p { margin: 0; }
+.avis__carte figcaption {
+  font-family: var(--police-repere); font-size: 0.875rem;
+  color: var(--vert-secondaire);
+}
+
+@media (min-width: 900px) {
+  .avis { padding: 96px 120px; }
+  .avis__liste { flex-direction: row; gap: 24px; }
+  .avis__carte { flex: 1; }          /* 3 colonnes de même largeur */
 }
 
