@@ -420,3 +420,54 @@ section[id] { scroll-margin-top: 90px; }
   .detail__menu { flex: 1; }
   .commande { width: 380px; position: sticky; top: 100px; }   /* le panneau suit le défilement */
 }
+
+/* === Formulaires (réutilisables : contact, connexion, inscription, commande) === */
+.formulaire {
+  display: flex; flex-direction: column; gap: 20px;
+  padding: 24px; background: var(--beige-clair);
+}
+.formulaire__aide { margin: 0; font-size: 0.875rem; }
+.champ { display: flex; flex-direction: column; gap: 6px; }
+.champ label {
+  font-family: var(--police-repere); font-size: 0.875rem;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.champ input, .champ textarea, .champ select {
+  min-height: 48px; padding: 12px;            /* zone tactile confortable */
+  font: inherit; color: var(--vert-nuit);
+  background: var(--beige); border: 1.5px solid var(--vert-nuit); border-radius: 0;
+}
+.champ textarea { resize: vertical; }      /* on peut agrandir, pas élargir */
+.champ input:focus-visible, .champ textarea:focus-visible, .champ select:focus-visible {
+  outline: 2px solid var(--brique); outline-offset: 2px;
+}
+.champ__aide { margin: 0; font-size: 0.875rem; color: var(--vert-secondaire); }
+.formulaire button.bouton { align-self: flex-start; font-size: 1rem; cursor: pointer; }
+
+/* === Page contact === */
+.page-contact { display: flex; flex-direction: column; gap: 32px; padding: 32px 16px 64px; }
+.contact__intro { display: flex; flex-direction: column; gap: 16px; }
+.contact__intro .page-titre { margin: 0; }
+.contact__coordonnees { font-style: normal; font-family: var(--police-repere); font-size: 0.875rem; }
+.contact__coordonnees a { color: var(--brique); }
+
+@media (min-width: 900px) {
+  .page-contact {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);   /* texte | formulaire */
+    gap: 80px; align-items: start; padding: 64px 120px 96px;
+  }
+}
+
+/* === Page connexion (et inscription) : formulaire centré === */
+.page-connexion { display: flex; justify-content: center; padding: 48px 16px 64px; }
+.connexion { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 20px; }
+.connexion .page-titre, .connexion > p { margin: 0; }
+.formulaire__lien { align-self: flex-start; font-size: 0.875rem; color: var(--brique); }
+.formulaire__lien:focus-visible, .connexion__inscription a:focus-visible { outline: 2px solid var(--vert-nuit); outline-offset: 3px; }
+.connexion .formulaire button.bouton { align-self: stretch; text-align: center; }   /* bouton pleine largeur */
+.connexion__inscription { text-align: center; }
+.connexion__inscription a { color: var(--brique); font-weight: 600; }
+
+@media (min-width: 900px) {
+  .page-connexion { padding: 80px 120px 120px; }
+}
