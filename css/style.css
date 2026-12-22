@@ -5,6 +5,7 @@
   --vert-secondaire: #3F4D2E;  /* badges */
   --brique: #A1341D;           /* boutons, liens, titres de section */
   --brique-fonce: #7E2614;     /* survol des boutons */
+  --brique-clair: #D98A73;     /* titres sur fond vert nuit */
   --beige: #E8E1D2;            /* fond du site */
   --beige-clair: #F3EEE4;      /* cartes, formulaires */
 
@@ -27,7 +28,9 @@ body {
 img { display: block; max-width: 100%; height: auto; }
 /* === Header : mobile d'abord === */
 .header {
-  position: relative;
+  position: sticky; top: 0; z-index: 10;      /* reste visible au défilement */
+  background: var(--beige);
+  border-bottom: 1px solid var(--vert-nuit);   /* filet sous la navigation */
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -97,27 +100,20 @@ img { display: block; max-width: 100%; height: auto; }
   outline-offset: 3px;
 }
 /* === Footer === */
-.footer {
-  display: flex;
-  flex-direction: column;      /* mobile : colonnes empilées */
-  gap: 32px;
-  padding: 40px 16px;
-  background: var(--vert-nuit);
-  color: var(--beige);         /* contraste 13:1 */
+.footer { background: var(--vert-nuit); color: var(--beige); }
+.footer__haut {
+  display: flex; flex-direction: column;   /* mobile : blocs empilés */
+  gap: 40px; padding: 48px 16px;
 }
-.footer__marque {
-  font-family: var(--police-titre);
-  font-size: 1.375rem;
-  margin: 0 0 8px;
+.footer__marque { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.footer__logo { font-family: var(--police-titre); font-size: 2.5rem; line-height: 1; margin: 0; }
+.footer__baseline, .footer__titre {
+  font-family: var(--police-repere); font-size: 0.8125rem; font-weight: 400;
+  text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--brique-clair);            /* contraste 6:1 sur le vert nuit */
+  margin: 0;
 }
-.footer__titre {
-  font-family: var(--police-repere);
-  font-size: 1rem;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  margin: 0 0 12px;
-}
+.footer__titre { margin-bottom: 12px; }
 .horaires { margin: 0; }
 .horaires div {
   display: flex;
@@ -125,20 +121,30 @@ img { display: block; max-width: 100%; height: auto; }
   max-width: 220px;
 }
 .horaires dd { margin: 0; }
-.footer__liens { list-style: none; margin: 0; padding: 0; }
-.footer a { color: var(--beige); }   /* soulignés : on voit que ce sont des liens */
+.footer address { font-style: normal; }   /* <address> est en italique par défaut */
+.footer a { color: var(--beige); }       /* soulignés : on voit que ce sont des liens */
 .footer a:focus-visible { outline: 2px solid var(--beige); outline-offset: 3px; }
+.footer__bas {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 16px;
+  border-top: 1px solid rgb(232 225 210 / 0.3);   /* filet beige discret */
+  font-family: var(--police-repere); font-size: 0.75rem;
+  text-transform: uppercase; letter-spacing: 0.1em;
+}
+.footer__bas p { margin: 0; }
+.footer__liens { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
 
 @media (min-width: 900px) {
-  .footer {
-    flex-direction: row;       /* ordinateur : 3 colonnes */
-    gap: 80px;
-    padding: 64px 120px;
+  .footer__haut {
+    display: grid; grid-template-columns: 1.2fr 1fr 1fr;   /* marque plus large */
+    gap: 64px; padding: 72px 120px;
   }
+  .footer__logo { font-size: 3.5rem; }
+  .footer__bas { flex-direction: row; justify-content: space-between; padding: 20px 120px; }
 }
 /* === Accueil : enseigne === */
 .enseigne {
-  min-height: calc(100svh - 80px);  /* tout l'écran, moins la hauteur du header */
+  min-height: calc(100svh - 110px);  /* tout l'écran, moins la hauteur du header */
   display: flex;
   flex-direction: column;
   justify-content: center;          /* centré verticalement */
@@ -338,4 +344,79 @@ h2.surtitre { font-family: var(--police-repere); font-size: 1rem; }
   position: absolute; width: 1px; height: 1px;
   margin: -1px; padding: 0; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* === Bandeau d'actualité (au-dessus du header) === */
+.bandeau {
+  margin: 0; padding: 8px 16px;
+  background: var(--vert-nuit); text-align: center;
+  font-family: var(--police-repere); font-size: 0.75rem;
+  text-transform: uppercase; letter-spacing: 0.15em;
+}
+.bandeau a { color: var(--beige); text-decoration: none; }
+.bandeau a:hover { text-decoration: underline; }
+.bandeau a:focus-visible { outline: 2px solid var(--beige); outline-offset: 3px; }
+
+/* Petite signature à côté du logo (ordinateur seulement) */
+.logo__baseline {
+  display: none;
+  font-family: var(--police-repere); font-size: 0.6875rem;
+  text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--brique); vertical-align: middle;
+}
+@media (min-width: 900px) { .logo__baseline { display: inline; } }
+
+/* Les ancres (#la-maison) ne passent pas sous le header collant */
+section[id] { scroll-margin-top: 90px; }
+/* === Page détail d'un menu === */
+.detail { padding: 24px 16px 64px; }
+.fil-ariane { font-family: var(--police-repere); font-size: 0.875rem; margin: 0 0 16px; }
+.fil-ariane a { color: var(--brique); }
+
+/* Galerie : grande photo + 2 petites (mobile : empilées) */
+.galerie { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 32px; }   /* mobile : 1 grande + 2 vignettes */
+.galerie img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.galerie img:first-child { grid-column: span 2; aspect-ratio: 16 / 10; }
+
+.detail__contenu { display: flex; flex-direction: column; gap: 40px; }
+.detail__menu { display: flex; flex-direction: column; gap: 16px; }
+.detail__menu .page-titre { margin: 0; }
+
+.composition { margin: 0; }
+.composition div { padding: 16px 0; border-top: 1px solid var(--vert-nuit); }
+.composition dt {
+  font-family: var(--police-repere); text-transform: uppercase;
+  font-size: 0.875rem; color: var(--brique);
+}
+.composition dd { margin: 4px 0 0; font-family: var(--police-titre); font-size: 1.25rem; }
+.allergenes {
+  display: block; margin-top: 4px;
+  font-family: var(--police-texte); font-size: 0.875rem; color: var(--vert-secondaire);
+}
+
+/* Panneau de commande */
+.commande {
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 24px; background: var(--beige-clair);
+}
+.commande__prix { font-family: var(--police-titre); font-size: 2.5rem; margin: 0; line-height: 1; }
+.commande__prix span { font-family: var(--police-repere); font-size: 0.875rem; }
+.commande__infos { list-style: none; margin: 0; padding: 0; font-family: var(--police-repere); font-size: 0.875rem; }
+.conditions { border: 1.5px solid var(--brique); padding: 16px; }
+.conditions p { margin: 0; }
+.conditions__titre {
+  font-family: var(--police-repere); text-transform: uppercase;
+  letter-spacing: 0.15em; color: var(--brique); margin-bottom: 6px !important;
+}
+.commande .bouton { text-align: center; }
+.commande__note { margin: 0; font-size: 0.875rem; text-align: center; }
+
+@media (min-width: 900px) {
+  .detail { padding: 32px 120px 96px; }
+  .galerie { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); height: 480px; }   /* hauteur fixe : tout s'aligne */
+  .galerie img { height: 100%; min-height: 0; aspect-ratio: auto; }
+  .galerie img:first-child { grid-column: auto; grid-row: span 2; }
+  .detail__contenu { flex-direction: row; align-items: flex-start; gap: 64px; }
+  .detail__menu { flex: 1; }
+  .commande { width: 380px; position: sticky; top: 100px; }   /* le panneau suit le défilement */
 }
