@@ -35,10 +35,96 @@
         </ul>
       </nav>
     </header>
-    <main>
-      <!-- À venir : titre, filtres et mosaïque des menus -->
-      <h1>Nos menus</h1>
-    </main>
+    <main class="page-menus">
+  <h1 class="page-titre">Nos menus</h1>
+
+  <form class="filtres" aria-label="Filtrer les menus">
+    <fieldset class="filtres__groupe">
+      <legend>Prix (€)</legend>
+      <label for="prix-min">Min</label>
+      <input type="number" id="prix-min" name="prix_min" min="0" step="10">
+      <label for="prix-max">Max</label>
+      <input type="number" id="prix-max" name="prix_max" min="0" step="10">
+    </fieldset>
+
+    <div class="filtres__champ">
+      <label for="theme">Thème</label>
+      <select id="theme" name="theme">
+        <option value="">Tous</option>
+        <option>Noël</option><option>Pâques</option>
+        <option>Événement</option><option>Classique</option>
+      </select>
+    </div>
+
+    <div class="filtres__champ">
+      <label for="regime">Régime</label>
+      <select id="regime" name="regime">
+        <option value="">Tous</option>
+        <option>Classique</option><option>Végétarien</option><option>Vegan</option>
+      </select>
+    </div>
+
+    <div class="filtres__champ">
+      <label for="personnes">Personnes min.</label>
+      <input type="number" id="personnes" name="personnes" min="1">
+    </div>
+
+    <button type="reset" class="bouton bouton--contour">Réinitialiser</button>
+  </form>
+
+  <p class="filtres__resultat" aria-live="polite">6 menus</p>
+
+  <div class="mosaique">
+    <article class="carte-menu">
+      <img src="img/menu-noel-principal.webp" alt="" width="792" height="470" loading="lazy">
+      <p class="badge">Classique</p>
+      <h3><a href="menu-detail.html">Menu de Noël</a></h3>
+      <p class="carte-menu__description">Foie gras, chapon aux marrons et bûche maison.</p>
+      <p class="carte-menu__infos">8 pers. min. · 45 €/pers.</p>
+      <span class="carte-menu__lien" aria-hidden="true">Voir le détail →</span>
+    </article>
+    <article class="carte-menu">
+      <img src="img/menu-paques-menus.webp" alt="" width="384" height="186" loading="lazy">
+      <p class="badge">Classique</p>
+      <h3><a href="menu-detail.html">Menu de Pâques</a></h3>
+      <p class="carte-menu__description">Agneau de sept heures, asperges et nid au chocolat.</p>
+      <p class="carte-menu__infos">6 pers. min. · 40 €/pers.</p>
+      <span class="carte-menu__lien" aria-hidden="true">Voir le détail →</span>
+    </article>
+    <article class="carte-menu">
+      <img src="img/menu-evenements-menus.webp" alt="" width="384" height="186" loading="lazy">
+      <p class="badge">Classique</p>
+      <h3><a href="menu-detail.html">Menu Événement</a></h3>
+      <p class="carte-menu__description">Pièces cocktail, buffet chaud et pièce montée.</p>
+      <p class="carte-menu__infos">10 pers. min. · 45 €/pers.</p>
+      <span class="carte-menu__lien" aria-hidden="true">Voir le détail →</span>
+    </article>
+    <article class="carte-menu">
+      <img src="img/menu-classique-menus.webp" alt="" width="384" height="186" loading="lazy">
+      <p class="badge">Classique</p>
+      <h3><a href="menu-detail.html">Menu Classique</a></h3>
+      <p class="carte-menu__description">Entrée du marché, magret de canard et dessert maison.</p>
+      <p class="carte-menu__infos">4 pers. min. · 35 €/pers.</p>
+      <span class="carte-menu__lien" aria-hidden="true">Voir le détail →</span>
+    </article>
+    <article class="carte-menu">
+      <img src="img/menu-vegetarien-menus.webp" alt="" width="384" height="186" loading="lazy">
+      <p class="badge">Végétarien</p>
+      <h3><a href="menu-detail.html">Menu Végétarien</a></h3>
+      <p class="carte-menu__description">Velouté de saison, risotto aux cèpes et tarte fine.</p>
+      <p class="carte-menu__infos">4 pers. min. · 32 €/pers.</p>
+      <span class="carte-menu__lien" aria-hidden="true">Voir le détail →</span>
+    </article>
+    <article class="carte-menu">
+      <img src="img/menu-vegan-menus.webp" alt="" width="384" height="186" loading="lazy">
+      <p class="badge">Vegan</p>
+      <h3><a href="menu-detail.html">Menu Vegan</a></h3>
+      <p class="carte-menu__description">Houmous maison, curry de légumes et crumble aux fruits.</p>
+      <p class="carte-menu__infos">4 pers. min. · 32 €/pers.</p>
+      <span class="carte-menu__lien" aria-hidden="true">Voir le détail →</span>
+    </article>
+  </div>
+</main>
     <footer class="footer">
   <div class="footer__colonne">
     <p class="footer__marque">Vite &amp; Gourmand</p>
