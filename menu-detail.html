@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu de Noël – Vite &amp; Gourmand</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Bodoni+Moda:wght@400;500&family=Courier+Prime:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/filtres.js" defer></script>
+    
+  </head>
+  <body>
+    <p class="bandeau">
+      <a href="menus.html">Commandes de Noël ouvertes jusqu’au 20 décembre <span aria-hidden="true">→</span></a>
+    </p>
+    <header class="header">
+      <a href="index.html" class="logo">Vite &amp; Gourmand <span class="logo__baseline">· Traiteur · Bordeaux</span></a>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+  <span></span><span></span><span></span>
+</button>
+        <ul class="nav__liens" id="menu-principal">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="menus.html" aria-current="true">Nos menus</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <a href="connexion.html" class="bouton bouton--contour"
+              >Connexion</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main class="detail">
+  <p class="fil-ariane"><a href="menus.html">Nos menus</a> <span aria-hidden="true">/</span> Menu de Noël</p>
+
+  <div class="galerie">
+    <img src="img/menu-noel-principal.webp" alt="Table de Noël dressée avec le menu complet" width="792" height="470">
+    <img src="img/menu-noel-viande.webp" alt="Chapon rôti aux marrons" width="384" height="230" loading="lazy">
+    <img src="img/menu-noel-dessert.webp" alt="Bûche de Noël maison" width="384" height="230" loading="lazy">
+  </div>
+
+  <div class="detail__contenu">
+    <section class="detail__menu" aria-labelledby="titre-menu">
+      <p class="badge">Classique</p>
+      <h1 id="titre-menu" class="page-titre">Menu de Noël</h1>
+      <p>Un repas de fête généreux, cuisiné avec des produits du Sud-Ouest.</p>
+
+      <h2 class="surtitre">Composition</h2>
+      <dl class="composition">
+        <div><dt>Entrée</dt><dd>Foie gras maison, chutney de figues<span class="allergenes">Allergènes : gluten</span></dd></div>
+        <div><dt>Plat</dt><dd>Chapon aux marrons, gratin dauphinois<span class="allergenes">Allergènes : lait</span></dd></div>
+        <div><dt>Dessert</dt><dd>Bûche chocolat-praliné<span class="allergenes">Allergènes : gluten, œufs, lait, fruits à coque</span></dd></div>
+      </dl>
+    </section>
+
+    <aside class="commande" aria-labelledby="titre-commande">
+      <h2 id="titre-commande" class="surtitre">Commander</h2>
+      <p class="commande__prix">45 € <span>/ personne</span></p>
+      <ul class="commande__infos">
+        <li>Thème : Noël</li>
+        <li>Minimum : 8 personnes</li>
+        <li>Stock restant : 12 commandes</li>
+      </ul>
+
+      <div class="conditions" role="note">
+        <p class="conditions__titre">Conditions</p>
+        <p>À commander au moins 7 jours avant la prestation. Matériel prêté à restituer sous 10 jours ouvrés.</p>
+      </div>
+
+      <a href="connexion.html" class="bouton bouton--plein">Commander ce menu</a>
+      <p class="commande__note">Connexion requise pour commander.</p>
+    </aside>
+  </div>
+</main>
+    <footer class="footer">
+      <div class="footer__haut">
+        <div class="footer__marque">
+          <p class="footer__logo">Vite &amp;<br>Gourmand</p>
+          <p class="footer__baseline">Traiteur · Bordeaux · depuis 25 ans</p>
+          <a href="menus.html" class="bouton bouton--plein">Voir nos menus</a>
+        </div>
+
+        <div class="footer__colonne">
+          <h2 class="footer__titre">Horaires</h2>
+          <dl class="horaires">
+            <div><dt>Lundi</dt><dd>9h – 19h</dd></div>
+            <div><dt>Mardi</dt><dd>9h – 19h</dd></div>
+            <div><dt>Mercredi</dt><dd>9h – 19h</dd></div>
+            <div><dt>Jeudi</dt><dd>9h – 19h</dd></div>
+            <div><dt>Vendredi</dt><dd>9h – 19h</dd></div>
+            <div><dt>Samedi</dt><dd>9h – 19h</dd></div>
+            <div><dt>Dimanche</dt><dd>9h – 19h</dd></div>
+          </dl>
+        </div>
+
+        <div class="footer__colonne">
+          <h2 class="footer__titre">Nous trouver</h2>
+          <address>
+            12 quai des Chartrons<br>33000 Bordeaux<br>
+            <a href="tel:+33556000000">05 56 00 00 00</a><br>
+            <a href="mailto:bonjour@vite-gourmand.fr">bonjour@vite-gourmand.fr</a>
+          </address>
+        </div>
+      </div>
+
+      <div class="footer__bas">
+        <p>© 2026 Vite &amp; Gourmand · Photos : Unsplash</p>
+        <nav aria-label="Informations légales">
+          <ul class="footer__liens">
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <li><a href="cgv.html">CGV</a></li>
+            <li><a href="confidentialite.html">Confidentialité</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
