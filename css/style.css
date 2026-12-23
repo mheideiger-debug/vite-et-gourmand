@@ -324,7 +324,7 @@ h2.surtitre { font-family: var(--police-repere); font-size: 1rem; }
   font: inherit; color: var(--vert-nuit);
   background: var(--beige-clair); border: 1.5px solid var(--vert-nuit);
 }
-.filtres input:focus-visible, .filtres select:focus-visible { outline: 2px solid var(--brique); outline-offset: 2px; }
+.filtres input:focus-visible, .filtres select:focus-visible { outline: 2px solid var(--vert-nuit); outline-offset: 2px; }
 .filtres__resultat { font-family: var(--police-repere); color: var(--vert-secondaire); margin: 0 0 24px; }
 
 /* Badge régime (charte : vert secondaire à 18 %) */
@@ -364,7 +364,14 @@ h2.surtitre { font-family: var(--police-repere); font-size: 1rem; }
   text-transform: uppercase; letter-spacing: 0.15em;
   color: var(--brique); vertical-align: middle;
 }
-@media (min-width: 900px) { .logo__baseline { display: inline; } }
+@media (min-width: 1200px) { .logo__baseline { display: inline; } }   /* seulement s'il y a la place */
+
+/* Écrans moyens (900 – 1199 px) : marges réduites pour que la navigation respire */
+.header { gap: 32px; }   /* espace minimum entre le logo et les liens */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .header { padding: 20px 40px; }
+  .nav__liens { gap: 24px; }
+}
 
 /* Les ancres (#la-maison) ne passent pas sous le header collant */
 section[id] { scroll-margin-top: 90px; }
@@ -439,7 +446,7 @@ section[id] { scroll-margin-top: 90px; }
 }
 .champ textarea { resize: vertical; }      /* on peut agrandir, pas élargir */
 .champ input:focus-visible, .champ textarea:focus-visible, .champ select:focus-visible {
-  outline: 2px solid var(--brique); outline-offset: 2px;
+  outline: 2px solid var(--vert-nuit); outline-offset: 2px;
 }
 .champ__aide { margin: 0; font-size: 0.875rem; color: var(--vert-secondaire); }
 .formulaire button.bouton { align-self: flex-start; font-size: 1rem; cursor: pointer; }
@@ -471,3 +478,30 @@ section[id] { scroll-margin-top: 90px; }
 @media (min-width: 900px) {
   .page-connexion { padding: 80px 120px 120px; }
 }
+
+/* === Inscription === */
+.connexion--large { max-width: 640px; }
+.formulaire__groupe { display: flex; flex-direction: column; gap: 20px; border: none; margin: 0; padding: 0; }
+.formulaire__groupe legend {
+  font-family: var(--police-titre); font-size: 1.375rem; margin-bottom: 4px; padding: 0;
+}
+.formulaire__ligne { display: flex; flex-direction: column; gap: 20px; }
+@media (min-width: 600px) {
+  .formulaire__ligne { flex-direction: row; }        /* nom + prénom côte à côte */
+  .formulaire__ligne .champ { flex: 1; }
+}
+
+/* Règles du mot de passe : « ○ » à faire, « ✓ » respectée (forme + couleur, pas que la couleur) */
+.regles { list-style: none; margin: 4px 0 0; padding: 0; font-size: 0.875rem; color: var(--vert-nuit); }
+.regles li::before { content: "○ "; }
+.regles li.est-valide { color: var(--vert-secondaire); }
+.regles li.est-valide::before { content: "✓ "; font-weight: 600; }
+.champ__erreur { margin: 0; font-size: 0.875rem; color: var(--brique); font-weight: 600; }
+.champ__erreur:empty { display: none; }
+.champ input[aria-invalid="true"] { border-color: var(--brique); }
+
+/* Case à cocher RGPD : case à gauche du texte */
+.champ--case { flex-direction: row; align-items: flex-start; gap: 12px; }
+.champ--case input { min-height: auto; width: 20px; height: 20px; margin-top: 3px; accent-color: var(--brique); flex-shrink: 0; }
+.champ--case label { font-family: var(--police-texte); text-transform: none; letter-spacing: 0; font-size: 0.9375rem; }
+.champ--case a { color: var(--brique); }
