@@ -43,38 +43,52 @@
   <h1 class="page-titre">Nos menus</h1>
 
   <form class="filtres" aria-label="Filtrer les menus">
-    <fieldset class="filtres__groupe">
-      <legend>Prix (€)</legend>
-      <label for="prix-min">Min</label>
-      <input type="number" id="prix-min" name="prix_min" min="0" step="10">
-      <label for="prix-max">Max</label>
-      <input type="number" id="prix-max" name="prix_max" min="0" step="10">
+  <div class="filtres__barre">
+    <!-- Les onglets : de vrais boutons radio, stylés en onglets -->
+    <fieldset class="onglets">
+      <legend class="visually-hidden">Occasion</legend>
+      <input type="radio" name="theme" id="theme-tous" value="" checked>
+      <label for="theme-tous">Tous</label>
+      <input type="radio" name="theme" id="theme-noel" value="Noël">
+      <label for="theme-noel">Noël</label>
+      <input type="radio" name="theme" id="theme-paques" value="Pâques">
+      <label for="theme-paques">Pâques</label>
+      <input type="radio" name="theme" id="theme-evenement" value="Événement">
+      <label for="theme-evenement">Événement</label>
+      <input type="radio" name="theme" id="theme-classique" value="Classique">
+      <label for="theme-classique">Classique</label>
     </fieldset>
 
-    <div class="filtres__champ">
-      <label for="theme">Thème</label>
-      <select id="theme" name="theme">
-        <option value="">Tous</option>
-        <option>Noël</option><option>Pâques</option>
-        <option>Événement</option><option>Classique</option>
-      </select>
-    </div>
+    <button type="button" class="bouton bouton--contour filtres__affiner"
+            aria-expanded="false" aria-controls="filtres-avances">
+      Affiner <span class="filtres__nb"></span>
+    </button>
+  </div>
 
-    <div class="filtres__champ">
+  <!-- Le panneau caché par défaut -->
+  <div class="filtres__avances" id="filtres-avances" hidden>
+    <div class="champ-ligne">
       <label for="regime">Régime</label>
       <select id="regime" name="regime">
         <option value="">Tous</option>
         <option>Classique</option><option>Végétarien</option><option>Vegan</option>
       </select>
     </div>
-
-    <div class="filtres__champ">
-      <label for="personnes">Personnes min.</label>
+    <div class="champ-ligne">
+      <label for="prix-min">Prix min / pers.</label>
+      <input type="number" id="prix-min" name="prix_min" min="0" step="5">
+    </div>
+    <div class="champ-ligne">
+      <label for="prix-max">Prix max / pers.</label>
+      <input type="number" id="prix-max" name="prix_max" min="0" step="5">
+    </div>
+    <div class="champ-ligne">
+      <label for="personnes">Personnes</label>
       <input type="number" id="personnes" name="personnes" min="1">
     </div>
-
-    <button type="reset" class="bouton bouton--contour">Réinitialiser</button>
-  </form>
+    <button type="reset" class="filtres__effacer">Tout effacer</button>
+  </div>
+</form>
 
   <p class="filtres__resultat" aria-live="polite">6 menus</p>
 

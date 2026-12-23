@@ -314,21 +314,76 @@ h2.surtitre { font-family: var(--police-repere); font-size: 1rem; }
   margin: 0 0 24px;
 }
 
-/* Filtres */
-.filtres { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; margin-bottom: 16px; }
-.filtres__groupe { display: flex; align-items: center; gap: 8px; border: none; margin: 0; padding: 0; flex-wrap: wrap; }
-.filtres__groupe legend, .filtres label {
-  font-family: var(--police-repere); font-size: 0.875rem; text-transform: uppercase;
+/* === Filtres : onglets d'occasion + panneau "Affiner" === */
+.filtres { margin-bottom: 16px; }
+.filtres__barre {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+  gap: 16px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--vert-nuit);
 }
-.filtres__champ { display: flex; flex-direction: column; gap: 4px; }
-.filtres input, .filtres select {
-  min-height: 48px; padding: 0 12px; width: 120px;
-  font: inherit; color: var(--vert-nuit);
-  background: var(--beige-clair); border: 1.5px solid var(--vert-nuit);
-}
-.filtres input:focus-visible, .filtres select:focus-visible { outline: 2px solid var(--vert-nuit); outline-offset: 2px; }
-.filtres__resultat { font-family: var(--police-repere); color: var(--vert-secondaire); margin: 0 0 24px; }
 
+/* Onglets */
+.onglets {
+  display: flex; gap: 24px; margin: 0; padding: 0; border: none;
+  overflow-x: auto;                 /* mobile : les onglets défilent horizontalement */
+}
+.onglets input { position: absolute; opacity: 0; }   /* rond caché, champ toujours accessible */
+.onglets label {
+  font-family: var(--police-titre); font-size: 1.5rem; white-space: nowrap;
+  color: var(--vert-nuit); opacity: 0.55; cursor: pointer;
+  padding-bottom: 4px; border-bottom: 1.5px solid transparent;
+}
+.onglets label:hover { opacity: 1; }
+.onglets input:checked + label {     /* onglet actif : brique, souligné, opaque */
+  opacity: 1; color: var(--brique); border-bottom-color: var(--brique);
+}
+.onglets input:focus-visible + label { outline: 2px solid var(--vert-nuit); outline-offset: 4px; }
+
+/* Onglets responsive */
+.onglets {
+  min-width: 0;                     /* un fieldset refuse sinon de rétrécir : le défilement ne marcherait pas */
+  width: 100%;
+  gap: 20px; padding-bottom: 6px;
+  scrollbar-width: none;            /* barre de défilement masquée (on peut toujours glisser) */
+  -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);   /* fondu à droite : "il y a la suite" */
+  mask-image: linear-gradient(to right, #000 85%, transparent);
+}
+.onglets::-webkit-scrollbar { display: none; }
+.onglets label { font-size: 1.25rem; }
+.filtres__barre { flex-direction: column; align-items: flex-start; }   /* mobile : onglets puis bouton */
+
+@media (min-width: 900px) {
+  .filtres__barre { flex-direction: row; align-items: flex-end; flex-wrap: nowrap; }
+  .onglets { width: auto; flex: 1; gap: 28px; -webkit-mask-image: none; mask-image: none; }
+  .onglets label { font-size: 1.5rem; }
+  .filtres__affiner { flex-shrink: 0; }
+}
+
+/* Bouton Affiner */
+.filtres__affiner { font-size: 0.875rem; cursor: pointer; background: none; }
+.filtres__affiner[aria-expanded="true"] { background: var(--vert-nuit); color: var(--beige); border-color: var(--vert-nuit); }
+
+/* Panneau */
+.filtres__avances {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px;
+  padding: 20px; background: var(--beige-clair);
+}
+.champ-ligne { display: flex; flex-direction: column; gap: 4px; }
+.champ-ligne label {
+  font-family: var(--police-repere); font-size: 0.75rem;
+  text-transform: uppercase; letter-spacing: 0.15em; color: var(--brique);
+}
+.champ-ligne input, .champ-ligne select {
+  width: 140px; min-height: 44px; padding: 4px 2px;
+  font: inherit; color: var(--vert-nuit); background: transparent;
+  border: none; border-bottom: 1.5px solid var(--vert-nuit); border-radius: 0;   /* simple souligné */
+}
+.champ-ligne input:focus-visible, .champ-ligne select:focus-visible { outline: 2px solid var(--vert-nuit); outline-offset: 2px; }
+.filtres__effacer {
+  margin-left: auto; padding: 12px 0; background: none; border: none; cursor: pointer;
+  font-family: var(--police-repere); font-size: 0.875rem; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--brique); text-decoration: underline;
+}
 /* Badge régime (charte : vert secondaire à 18 %) */
 .badge {
   align-self: flex-start; margin: 0; padding: 2px 10px;
