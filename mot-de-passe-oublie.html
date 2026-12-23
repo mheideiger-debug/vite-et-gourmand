@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mot de passe oublié – Vite &amp; Gourmand</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Bodoni+Moda:wght@400;500&family=Courier+Prime:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/filtres.js" defer></script>
+    
+  </head>
+  <body>
+    <p class="bandeau">
+      <a href="menus.html">Commandes de Noël ouvertes jusqu’au 20 décembre <span aria-hidden="true">→</span></a>
+    </p>
+    <header class="header">
+      <a href="index.html" class="logo">Vite &amp; Gourmand <span class="logo__baseline">· Traiteur · Bordeaux</span></a>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+  <span></span><span></span><span></span>
+</button>
+        <ul class="nav__liens" id="menu-principal">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="menus.html">Nos menus</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <a href="connexion.html" class="bouton bouton--contour" aria-current="true"
+              >Connexion</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main class="page-connexion">
+      <div class="connexion">
+        <p class="fil-ariane"><a href="connexion.html">Connexion</a> <span aria-hidden="true">/</span> Mot de passe oublié</p>
+        <h1 class="page-titre">Mot de passe oublié</h1>
+        <p>Indiquez l’adresse e-mail de votre compte : nous vous enverrons un lien pour choisir un nouveau mot de passe. Ce lien est valable 1 heure.</p>
+    
+        <form class="formulaire" action="#" method="post">
+          <div class="champ">
+            <label for="oubli-email">Adresse e-mail</label>
+            <input type="email" id="oubli-email" name="email" autocomplete="email" required>
+          </div>
+          <button type="submit" class="bouton bouton--plein">Recevoir le lien</button>
+        </form>
+    
+        <p class="connexion__inscription"><a href="connexion.html">Retour à la connexion</a></p>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="footer__haut">
+        <div class="footer__marque">
+          <p class="footer__logo">Vite &amp;<br>Gourmand</p>
+          <p class="footer__baseline">Traiteur · Bordeaux · depuis 25 ans</p>
+          <a href="menus.html" class="bouton bouton--plein">Voir nos menus</a>
+        </div>
+
+        <div class="footer__colonne">
+          <h2 class="footer__titre">Horaires</h2>
+          <dl class="horaires">
+            <div><dt>Lundi</dt><dd>9h – 19h</dd></div>
+            <div><dt>Mardi</dt><dd>9h – 19h</dd></div>
+            <div><dt>Mercredi</dt><dd>9h – 19h</dd></div>
+            <div><dt>Jeudi</dt><dd>9h – 19h</dd></div>
+            <div><dt>Vendredi</dt><dd>9h – 19h</dd></div>
+            <div><dt>Samedi</dt><dd>9h – 19h</dd></div>
+            <div><dt>Dimanche</dt><dd>9h – 19h</dd></div>
+          </dl>
+        </div>
+
+        <div class="footer__colonne">
+          <h2 class="footer__titre">Nous trouver</h2>
+          <address>
+            12 quai des Chartrons<br>33000 Bordeaux<br>
+            <a href="tel:+33556000000">05 56 00 00 00</a><br>
+            <a href="mailto:bonjour@vite-gourmand.fr">bonjour@vite-gourmand.fr</a>
+          </address>
+        </div>
+      </div>
+
+      <div class="footer__bas">
+        <p>© 2026 Vite &amp; Gourmand · Photos : Unsplash</p>
+        <nav aria-label="Informations légales">
+          <ul class="footer__liens">
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <li><a href="cgv.html">CGV</a></li>
+            <li><a href="confidentialite.html">Confidentialité</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
