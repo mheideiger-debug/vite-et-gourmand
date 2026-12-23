@@ -35,9 +35,11 @@ function filtrer() {
       visible = false;
     }
 
-    carte.hidden = !visible;
-    if (visible) nbVisibles++;
-  }); // ← fin de la boucle
+        carte.hidden = !visible;
+    // une carte visible sur trois est "grande" ave le modelo : la 1re, la 4e, la 7e…
+    carte.classList.toggle('carte-menu--grande', visible && nbVisibles % 3 === 0);
+    if (visible) nbVisibles++;   
+  }); 
 
 // Le compteur de menus visibles 
   resultat.textContent = `${nbVisibles} menu(s) trouvé(s)`;
