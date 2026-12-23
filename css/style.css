@@ -26,6 +26,8 @@ body {
   color: var(--vert-nuit);
 }
 img { display: block; max-width: 100%; height: auto; }
+[hidden] { display: none !important; }   /* pour les filtres menus */
+
 /* === Header : mobile d'abord === */
 .header {
   position: sticky; top: 0; z-index: 10;      /* reste visible au défilement */
@@ -367,7 +369,6 @@ h2.surtitre { font-family: var(--police-repere); font-size: 1rem; }
 @media (min-width: 1200px) { .logo__baseline { display: inline; } }   /* seulement s'il y a la place */
 
 /* Écrans moyens (900 – 1199 px) : marges réduites pour que la navigation respire */
-.header { gap: 32px; }   /* espace minimum entre le logo et les liens */
 @media (min-width: 900px) and (max-width: 1199px) {
   .header { padding: 20px 40px; }
   .nav__liens { gap: 24px; }
