@@ -37,6 +37,7 @@ img { display: block; max-width: 100%; height: auto; }
   justify-content: space-between;
   align-items: center;
   padding: 16px;                       /* marges mobile */
+  gap: 32px;                     /* espace minimum entre le logo et les liens */
 }
 
 .logo {
@@ -572,3 +573,51 @@ section[id] { scroll-margin-top: 90px; }
 .page-texte p, .page-texte ul { margin: 0 0 12px; }
 .page-texte a { color: var(--brique); }
 @media (min-width: 900px) { .page-texte { padding: 80px 0 120px; } }
+
+/* === Signature manuscrite de l'enseigne === */
+.enseigne__signature {
+  margin: -0.6em 0 0;
+  font-family: "Mrs Saint Delafield", cursive;
+  font-size: clamp(2.75rem, 6vw, 5rem); line-height: 1;
+  color: var(--brique);
+  transform: rotate(-4deg) translateX(18%);
+  clip-path: inset(0 100% 0 0);            /* cachée, puis dévoilée de gauche à droite */
+  animation: ecrire 2.2s 0.6s ease-in-out forwards;
+}
+@keyframes ecrire { to { clip-path: inset(0 0 0 0); } }
+
+/* === Pastille "Voir" sur les cartes de menus (créée par js/curseur.js, souris uniquement) === */
+.curseur-actif [data-curseur], .curseur-actif [data-curseur] * { cursor: none; }
+.curseur-pastille {
+  position: fixed; top: 0; left: 0; z-index: 1000; pointer-events: none;
+  display: grid; place-items: center;
+  width: 88px; height: 88px; margin: -44px 0 0 -44px; border-radius: 50%;
+  background: var(--brique); color: var(--beige);
+  font-family: var(--police-repere); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+  opacity: 0; scale: 0.4;
+  transition: opacity .25s, scale .25s;
+}
+.curseur--voir .curseur-pastille { opacity: 1; scale: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .enseigne__signature { animation: none; clip-path: none; }
+  .curseur-pastille { transition: none; }
+}
+
+/* === Enseigne : profondeur au mouvement de la souris (--dx, --dy entre -1 et 1, réglés par js/enseigne.js) === */
+/* "translate" (et non "transform") : le décalage s'ajoute à la rotation de la signature sans l'écraser */
+.enseigne__titre, .enseigne__signature, .enseigne__sous-titre { transition: translate 0.8s cubic-bezier(.2,.8,.2,1); }
+.enseigne__titre { translate: calc(var(--dx, 0) * -10px) calc(var(--dy, 0) * -6px); }
+.enseigne__signature { translate: calc(var(--dx, 0) * 22px) calc(var(--dy, 0) * 14px); }   /* la plus "proche" : bouge le plus */
+.enseigne__sous-titre { translate: calc(var(--dx, 0) * -4px) calc(var(--dy, 0) * -3px); }  /* la plus "lointaine" */
+@media (prefers-reduced-motion: reduce) {
+  .enseigne__titre, .enseigne__signature, .enseigne__sous-titre { translate: none; transition: none; }
+}
+
+/* === Galerie : menus avec 1 ou 2 photos seulement === */
+.galerie img:only-child, .galerie img:nth-child(2):last-child { grid-column: span 2; aspect-ratio: 16 / 10; }
+@media (min-width: 900px) {
+  .galerie:has(img:only-child) { grid-template-columns: 1fr; }
+  .galerie img:only-child { grid-column: auto; grid-row: span 2; }
+  .galerie img:nth-child(2):last-child { grid-column: auto; grid-row: span 2; }
+}
