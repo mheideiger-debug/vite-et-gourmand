@@ -13,6 +13,9 @@
     />
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/filtres.js" defer></script>
+    <script src="js/curseur.js" defer></script>
+    <script src="js/menus-donnees.js" defer></script>
+    <script src="js/menu-detail.js" defer></script>
     
   </head>
   <body>
@@ -39,7 +42,7 @@
       </nav>
     </header>
     <main class="detail">
-  <p class="fil-ariane"><a href="menus.html">Nos menus</a> <span aria-hidden="true">/</span> Menu de Noël</p>
+  <p class="fil-ariane"><a href="menus.html">Nos menus</a> <span aria-hidden="true">/</span> <span id="fil-ariane-menu">Menu de Noël</span></p>
 
   <div class="galerie">
     <img src="img/menu-noel-principal.webp" alt="Table de Noël dressée avec le menu complet" width="792" height="470">
@@ -49,9 +52,9 @@
 
   <div class="detail__contenu">
     <section class="detail__menu" aria-labelledby="titre-menu">
-      <p class="badge">Classique</p>
+      <p class="badge" id="badge-menu">Classique</p>
       <h1 id="titre-menu" class="page-titre">Menu de Noël</h1>
-      <p>Un repas de fête généreux, cuisiné avec des produits du Sud-Ouest.</p>
+      <p id="description-menu">Un repas de fête généreux, cuisiné avec des produits du Sud-Ouest.</p>
 
       <h2 class="surtitre">Composition</h2>
       <dl class="composition">
@@ -63,7 +66,7 @@
 
     <aside class="commande" aria-labelledby="titre-commande">
       <h2 id="titre-commande" class="surtitre">Commander</h2>
-      <p class="commande__prix">45 € <span>/ personne</span></p>
+      <p class="commande__prix" id="prix-menu">45 € <span>/ personne</span></p>
       <ul class="commande__infos">
         <li>Thème : Noël</li>
         <li>Minimum : 8 personnes</li>
@@ -72,7 +75,7 @@
 
       <div class="conditions" role="note">
         <p class="conditions__titre">Conditions</p>
-        <p>À commander au moins 7 jours avant la prestation. Matériel prêté à restituer sous 10 jours ouvrés.</p>
+        <p id="conditions-menu">À commander au moins 7 jours avant la prestation. Matériel prêté à restituer sous 10 jours ouvrés.</p>
       </div>
 
       <a href="connexion.html" class="bouton bouton--plein">Commander ce menu</a>

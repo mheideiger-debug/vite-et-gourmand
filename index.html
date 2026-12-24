@@ -9,11 +9,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Bodoni+Moda:wght@400;500&family=Courier+Prime:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Bodoni+Moda:wght@400;500&family=Courier+Prime:wght@400;700&family=Mrs+Saint+Delafield&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/filtres.js" defer></script>
+    <script src="js/curseur.js" defer></script>
+    <script src="js/enseigne.js" defer></script>
     
   </head>
   <body>
@@ -42,6 +44,7 @@
     <main>
   <section class="enseigne">
     <h1 class="enseigne__titre">Vite &amp; Gourmand</h1>
+    <p class="enseigne__signature">Julie &amp; José</p>
     <p class="enseigne__sous-titre">Traiteur à Bordeaux depuis 25 ans</p>
     <a href="#la-maison" class="enseigne__fleche" aria-label="Découvrir la maison">
       <svg width="24" height="24" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
@@ -69,19 +72,19 @@
   <h2 class="surtitre" id="titre-menus">Nos menus</h2>
 
   <div class="mosaique">
-    <article class="carte-menu carte-menu--grande">
+    <article class="carte-menu carte-menu--grande" data-curseur="Voir">
       <img src="img/menu-noel-accueil.webp" alt="" width="792" height="470" loading="lazy">
-      <h3><a href="menu-detail.html">Menu de Noël</a></h3>
+      <h3><a href="menu-detail.html?menu=noel">Menu de Noël</a></h3>
       <p class="carte-menu__infos">8 pers. min. · 360 €</p>
     </article>
-    <article class="carte-menu">
+    <article class="carte-menu" data-curseur="Voir">
       <img src="img/menu-paques-accueil.webp" alt="" width="384" height="186" loading="lazy">
-      <h3><a href="menu-detail.html">Menu de Pâques</a></h3>
+      <h3><a href="menu-detail.html?menu=paques">Menu de Pâques</a></h3>
       <p class="carte-menu__infos">6 pers. min. · 240 €</p>
     </article>
-    <article class="carte-menu">
+    <article class="carte-menu" data-curseur="Voir">
       <img src="img/menu-evenement-accueil.webp" alt="" width="384" height="186" loading="lazy">
-      <h3><a href="menu-detail.html">Menu Événement</a></h3>
+      <h3><a href="menu-detail.html?menu=evenement">Menu Événement</a></h3>
       <p class="carte-menu__infos">10 pers. min. · 450 €</p>
     </article>
   </div>
